@@ -1,0 +1,5 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Dev Server" type="NodeJSConfigurationType" application-parameters="-m http.server 8765" path-to-js-file="python3" working-dir="$PROJECT_DIR$">
+    <method v="2" />
+  </configuration>
+</component>

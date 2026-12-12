@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FearlessForge — LoL Macro Scouting &amp; Fearless Draft Manager</title>
+    <meta name="description"
+          content="Fearless-draft organizer and macro scouting tool for League of Legends coaches. Explainable pick/ban recommendations, series lockouts, objective game plans.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon"
+          href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b1220'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='%2338bdf8' font-family='Arial' font-weight='bold'%3EF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">
+        <div class="logo">F</div>
+        <div>
+            <h1>FearlessForge</h1>
+            <p>LoL macro scouting &amp; Fearless draft manager</p>
+        </div>
+    </div>
+    <div class="series-controls">
+        <label>Format
+            <select id="format">
+                <option value="1">Bo1</option>
+                <option value="3">Bo3</option>
+                <option value="5" selected>Bo5</option>
+            </select>
+        </label>
+        <label class="check"><input type="checkbox" id="fearless" checked> Fearless draft</label>
+        <label>Blue <input id="blueName" value="Blue Side" maxlength="24"></label>
+        <label>Red <input id="redName" value="Red Side" maxlength="24"></label>
+        <button id="newSeries" class="btn ghost">New series</button>
+    </div>
+</header>
+
+<main>
+    <section class="statusbar" aria-live="polite">
+        <div id="turnBanner" class="turn"></div>
+        <div class="status-actions">
+            <div class="timer" title="Pick clock"><span id="timer">30</span>s</div>
+            <button id="undo" class="btn ghost">Undo</button>
+            <button id="autoDraft" class="btn">Auto-draft game</button>
+            <button id="nextGame" class="btn primary" disabled>Lock game → next</button>
+        </div>
+    </section>
+    <div id="gameTabs" class="game-tabs"></div>
+    <p id="error" class="error" role="alert"></p>
+
+    <section class="board">
+        <aside class="team blue" id="blueTeam"></aside>
+
+        <div class="center">
+            <div class="pool-head">
+                <div class="role-filters" id="roleFilters"></div>
+                <input id="search" type="search" placeholder="Search champion / tag…" aria-label="Search pool">
+            </div>
+            <div id="pool" class="pool"></div>
+            <details class="import-box">
+                <summary>Import your own roster (JSON) — stays in your browser</summary>
+                <p>Paste an array of <code>{name, role, damage, early, mid, late, engage, peel, cc, waveclear, mobility,
+                    frontline, tags, comfort}</code> (stats 0–10, ≥20 champions, ≥3 per role). The built-in pool uses
+                    original archetype codenames; import your real champion pool locally for scrims.</p>
+                <textarea id="importText" rows="4"
+                          placeholder='[{"name":"My Top Pick","role":"Top","damage":"AD","early":7,"mid":8,"late":6,"tags":["engage"]}]'></textarea>
+                <div>
+                    <button id="importBtn" class="btn">Import roster</button>
+                    <button id="resetPool" class="btn ghost">Restore built-in pool</button>
+                </div>
+            </details>
+        </div>
+
+        <aside class="team red" id="redTeam"></aside>
+    </section>
+
+    <section class="panels">
+        <article class="panel" id="recPanel">
+            <h2>Coach recommendations <span class="hint">explainable, not a black box</span></h2>
+            <div id="recs"></div>
+        </article>
+
+        <article class="panel">
+            <h2>Composition analytics</h2>
+            <div id="analytics"></div>
+            <canvas id="scaling" width="520" height="180" aria-label="Power curve chart"></canvas>
+            <p class="hint">Power curve: early → mid → late (average of picks).</p>
+        </article>
+
+        <article class="panel scout">
+            <h2>Opponent macro scouting</h2>
+            <label>Preset
+                <select id="preset"></select>
+            </label>
+            <div id="sliders"></div>
+            <div id="plan"></div>
+        </article>
+    </section>
+
+    <section class="panel wide">
+        <h2>Series &amp; Fearless lockout board</h2>
+        <div id="seriesBoard"></div>
+        <div class="export-row">
+            <button id="exportBtn" class="btn">Export series JSON</button>
+            <button id="copyPlan" class="btn ghost">Copy game plan</button>
+            <span class="hint">State auto-saves in this browser (localStorage). No account, no server, no tracking.</span>
+        </div>
+        <pre id="exportOut" hidden></pre>
+    </section>
+</main>
+
+<footer>
+    <p>FearlessForge is an original coaching tool built for the Cloud9 × JetBrains “Sky’s The Limit” hackathon (Category
+        2). Not affiliated with Riot Games or Cloud9. Built-in champions are original archetypes; import your own roster
+        locally.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

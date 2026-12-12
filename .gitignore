@@ -1,0 +1,5 @@
+node_modules/
+demo-assets/
+.idea/workspace.xml
+.idea/shelf/
+*.log

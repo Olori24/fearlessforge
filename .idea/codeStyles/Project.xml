@@ -1,0 +1,23 @@
+<component name="ProjectCodeStyleConfiguration">
+  <code_scheme name="Project" version="173">
+    <option name="RIGHT_MARGIN" value="120" />
+    <JSCodeStyleSettings version="0">
+      <option name="FORCE_QUOTE_STYLES" value="true" />
+      <option name="QUOTE_STYLE" value="double" />
+      <option name="USE_SEMICOLON_AFTER_STATEMENT" value="true" />
+    </JSCodeStyleSettings>
+    <codeStyleSettings language="JavaScript">
+      <option name="INDENT_SIZE" value="2" />
+      <option name="CONTINUATION_INDENT_SIZE" value="4" />
+      <option name="TAB_SIZE" value="2" />
+    </codeStyleSettings>
+    <codeStyleSettings language="CSS">
+      <option name="INDENT_SIZE" value="2" />
+      <option name="TAB_SIZE" value="2" />
+    </codeStyleSettings>
+    <codeStyleSettings language="HTML">
+      <option name="INDENT_SIZE" value="2" />
+      <option name="TAB_SIZE" value="2" />
+    </codeStyleSettings>
+  </code_scheme>
+</component>
